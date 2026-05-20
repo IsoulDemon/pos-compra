@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compra confirmada! Obrigada ✓</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #0f0a00;
+      color: #fff;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* ── CONFIRMATION BANNER ── */
+    .confirm-bar {
+      width: 100%;
+      background: linear-gradient(90deg, #15803d, #16a34a);
+      text-align: center;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .confirm-bar .check {
+      width: 22px;
+      height: 22px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #15803d;
+      font-size: 13px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    /* ── SECTIONS ── */
+    .section {
+      width: 100%;
+      max-width: 640px;
+      padding: 0 20px;
+    }
+
+    /* ── THANK YOU HERO ── */
+    .thank-hero {
+      text-align: center;
+      padding: 48px 20px 40px;
+    }
+
+    .thank-hero .icon {
+      font-size: 56px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .thank-hero h1 {
+      font-size: clamp(28px, 5.5vw, 42px);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .thank-hero h1 span { color: #4ade80; }
+
+    .thank-hero p {
+      font-size: 16px;
+      color: #d1d5db;
+      line-height: 1.7;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ── EMAIL CARD ── */
+    .email-card {
+      background: rgba(74, 222, 128, 0.07);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      border-radius: 16px;
+      padding: 24px 20px;
+      margin: 0 20px 40px;
+      max-width: 600px;
+      width: calc(100% - 40px);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .email-card .email-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .email-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #4ade80;
+      margin-bottom: 6px;
+    }
+
+    .email-card p {
+      font-size: 14px;
+      color: #9ca3af;
+      line-height: 1.6;
+    }
+
+    .email-card .spam-note {
+      font-size: 12px;
+      color: #6b7280;
+      margin-top: 8px;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: calc(100% - 40px);
+      max-width: 600px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 20px 40px;
+      color: #6b7280;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+    }
+
+    /* ── UPSELL SECTION ── */
+    .upsell {
+      width: calc(100% - 40px);
+      max-width: 600px;
+      margin: 0 20px 48px;
+    }
+
+    .upsell-badge {
+      display: inline-block;
+      background: linear-gradient(90deg, #b91c1c, #ea580c);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 16px;
+    }
+
+    .upsell h2 {
+      font-size: clamp(22px, 4.5vw, 34px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .upsell h2 span { color: #fb923c; }
+
+    .upsell .sub {
+      font-size: 15px;
+      color: #d1d5db;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+
+    /* upsell bullets */
+    .upsell-bullets {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .ub {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #d1d5db;
+      line-height: 1.5;
+    }
+
+    .ub-icon {
+      color: #fb923c;
+      font-size: 15px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* countdown */
+    .upsell-countdown {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(234, 88, 12, 0.25);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .upsell-countdown .cd-label {
+      font-size: 13px;
+      color: #9ca3af;
+    }
+
+    .cd-timer {
+      font-size: clamp(20px, 4vw, 26px);
+      font-weight: 900;
+      color: #fb923c;
+      letter-spacing: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* price */
+    .upsell-price {
+      margin-bottom: 20px;
+    }
+
+    .upsell-price .from {
+      font-size: 14px;
+      color: #6b7280;
+      text-decoration: line-through;
+      margin-bottom: 2px;
+    }
+
+    .upsell-price .to {
+      font-size: clamp(34px, 6vw, 48px);
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .upsell-price .to small {
+      font-size: 18px;
+      font-weight: 600;
+      vertical-align: super;
+    }
+
+    .upsell-price .installment {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    /* upsell CTA */
+    .upsell-cta {
+      display: block;
+      width: 100%;
+      background: linear-gradient(135deg, #b91c1c, #ea580c);
+      color: #fff;
+      font-size: clamp(15px, 3.5vw, 18px);
+      font-weight: 800;
+      text-decoration: none;
+      text-align: center;
+      padding: 20px 24px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 32px rgba(234, 88, 12, 0.3);
+      transition: transform 0.15s, box-shadow 0.15s;
+      margin-bottom: 12px;
+    }
+
+    .upsell-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 48px rgba(234, 88, 12, 0.5);
+    }
+
+    .upsell-cta .sub {
+      display: block;
+      font-size: 11px;
+      font-weight: 400;
+      text-transform: none;
+      opacity: 0.85;
+      margin-top: 4px;
+      letter-spacing: 0;
+    }
+
+    .skip-link {
+      display: block;
+      text-align: center;
+      font-size: 12px;
+      color: #4b5563;
+      text-decoration: underline;
+      cursor: pointer;
+      margin-top: 8px;
+      background: none;
+      border: none;
+      width: 100%;
+    }
+
+    .skip-link:hover { color: #6b7280; }
+
+    /* ── FOOTER ── */
+    footer {
+      width: 100%;
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 11px;
+      color: #374151;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="confirm-bar">
+    <div class="check">✓</div>
+    Pagamento confirmado · Obrigada pela confiança!
+  </div>
+
+  <!-- THANK YOU HERO -->
+  <div class="thank-hero section">
+    <span class="icon">🎉</span>
+    <h1>Sua compra foi<br><span>aprovada!</span></h1>
+    <p>
+      Bem-vinda ao curso. Agora você tem tudo que precisa para aprender os
+      cortes mais pedidos nos salões e começar a cobrar mais por cada atendimento.
+    </p>
+  </div>
+
+  <!-- EMAIL CARD -->
+  <div class="email-card">
+    <div class="email-icon">📩</div>
+    <div>
+      <h3>Seu acesso foi enviado para o seu e-mail</h3>
+      <p>
+        Em instantes você vai receber um e-mail com o link de acesso ao curso.
+        Clique no link e comece agora mesmo.
+      </p>
+      <p class="spam-note">Não encontrou? Confira a caixa de spam ou promoções.</p>
+    </div>
+  </div>
+
+  <!-- DIVIDER -->
+  <div class="divider">enquanto você aguarda o e-mail</div>
+
+  <!-- UPSELL -->
+  <div class="upsell">
+
+    <div class="upsell-badge">Oferta exclusiva pós-compra</div>
+
+    <h2>
+      Aproveite e leve também<br>
+      <span>NOME DO PRODUTO</span>
+    </h2>
+
+    <p class="sub">
+      <!-- DESCREVA O PRODUTO AQUI -->
+      Descrição do produto upsell. Explique em 2 linhas o que a pessoa vai
+      ganhar e por que faz sentido levar agora junto com o curso.
+    </p>
+
+    <div class="upsell-bullets">
+      <div class="ub">
+        <span class="ub-icon">▸</span>
+        Benefício 1 do produto upsell
+      </div>
+      <div class="ub">
+        <span class="ub-icon">▸</span>
+        Benefício 2 do produto upsell
+      </div>
+      <div class="ub">
+        <span class="ub-icon">▸</span>
+        Benefício 3 do produto upsell
+      </div>
+      <div class="ub">
+        <span class="ub-icon">▸</span>
+        Benefício 4 do produto upsell
+      </div>
+    </div>
+
+    <!-- COUNTDOWN -->
+    <div class="upsell-countdown">
+      <div class="cd-label">Oferta disponível por apenas</div>
+      <div class="cd-timer" id="timer">10:00</div>
+    </div>
+
+    <!-- PRICE -->
+    <div class="upsell-price">
+      <div class="from">De R$XX,XX</div>
+      <div class="to"><small>R$</small>XX,XX</div>
+      <div class="installment"><!-- ex: ou 2x de R$XX,XX --> </div>
+    </div>
+
+    <!-- CTA -->
+    <a href="URL_CHECKOUT_UPSELL" class="upsell-cta" id="upsell-btn">
+      Sim! Quero aproveitar essa oferta
+      <span class="sub">Clique aqui e adicione ao seu pedido</span>
+    </a>
+
+    <button class="skip-link" onclick="skipUpsell()">
+      Não, obrigada. Prefiro continuar sem essa oportunidade.
+    </button>
+
+  </div>
+
+  <footer>
+    © 2026 · Todos os direitos reservados
+  </footer>
+
+  <script>
+    // ── COUNTDOWN 10 min ──
+    let total = 10 * 60;
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+
+    function tick() {
+      if (total <= 0) {
+        document.getElementById('timer').textContent = '00:00';
+        document.getElementById('upsell-btn').style.opacity = '0.5';
+        document.getElementById('upsell-btn').style.pointerEvents = 'none';
+        return;
+      }
+      total--;
+      const m = Math.floor(total / 60);
+      const s = total % 60;
+      document.getElementById('timer').textContent = pad(m) + ':' + pad(s);
+    }
+
+    setInterval(tick, 1000);
+    tick();
+
+    // ── SKIP ──
+    function skipUpsell() {
+      // redireciona para onde quiser (área de membros, etc.)
+      window.location.href = 'URL_AREA_DE_MEMBROS';
+    }
+  </script>
+
+</body>
+</html>
